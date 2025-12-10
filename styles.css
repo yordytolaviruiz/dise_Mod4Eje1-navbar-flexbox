@@ -1,0 +1,821 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Orbitron', 'Exo 2', 'Rajdhani', sans-serif;
+    line-height: 1.6;
+    background: #0a0a0f;
+    color: #e0e0ff;
+}
+
+/* ==============================
+   TIPOGRAFÍAS FUTURISTAS
+   ============================== */
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Exo+2:wght@300;400;500;600;700&family=Rajdhani:wght@300;400;500;600;700&display=swap');
+
+h1, h2, h3, .navbar-logo span {
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.navbar-menu li a, .btn, .section p, .service-card p, .testimonial-text, .footer p {
+    font-family: 'Exo 2', sans-serif;
+}
+
+.section-hero p, .contact-info {
+    font-family: 'Rajdhani', sans-serif;
+}
+
+/* ==============================
+   NAVBAR CON FLEXBOX - FUTURISTA
+   ============================== */
+.navbar {
+    background: rgba(10, 10, 20, 0.95);
+    box-shadow: 0 0 30px rgba(0, 255, 255, 0.1);
+    border-bottom: 1px solid rgba(0, 255, 255, 0.1);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    transition: all 0.3s ease;
+}
+
+.navbar-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    min-height: 80px;
+    position: relative;
+}
+
+/* ==============================
+   LOGO - ESTILO FUTURISTA
+   ============================== */
+.navbar-logo a {
+    color: #00ffff;
+    font-size: 1.6rem;
+    font-weight: 800;
+    text-decoration: none;
+    text-shadow: 0 0 15px rgba(0, 255, 255, 0.5);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: all 0.3s ease;
+}
+
+.navbar-logo a:hover {
+    color: #ff00ff;
+    text-shadow: 0 0 20px rgba(255, 0, 255, 0.7);
+}
+
+.navbar-logo svg {
+    color: #ff00ff;
+    filter: drop-shadow(0 0 10px rgba(255, 0, 255, 0.7));
+    transition: all 0.3s ease;
+}
+
+.navbar-logo a:hover svg {
+    color: #00ffff;
+    filter: drop-shadow(0 0 15px rgba(0, 255, 255, 0.7));
+}
+
+/* ==============================
+   MENÚ DE NAVEGACIÓN - FUTURISTA
+   ============================== */
+.navbar-menu {
+    list-style: none;
+    display: flex;
+    gap: 0.8rem;
+    margin: 0 auto 0 0;
+}
+
+.navbar-menu li a {
+    color: rgba(224, 224, 255, 0.9);
+    text-decoration: none;
+    padding: 0.8rem 1.5rem;
+    border-radius: 8px;
+    background: rgba(30, 30, 50, 0.3);
+    backdrop-filter: blur(10px);
+    display: flex;
+    align-items: center;
+    transition: all 0.3s ease;
+    font-weight: 600;
+    position: relative;
+    letter-spacing: 0.5px;
+    border: 1px solid transparent;
+}
+
+.navbar-menu li a:hover {
+    background: linear-gradient(135deg, rgba(0, 255, 255, 0.15), rgba(255, 0, 255, 0.15));
+    color: #00ffff;
+    border: 1px solid rgba(0, 255, 255, 0.3);
+    box-shadow: 0 0 20px rgba(0, 255, 255, 0.3);
+}
+
+.navbar-menu li a::after {
+    content: '';
+    position: absolute;
+    bottom: 5px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 2px;
+    background: linear-gradient(90deg, #00ffff, #ff00ff);
+    transition: width 0.3s ease;
+    border-radius: 2px;
+}
+
+.navbar-menu li a:hover::after,
+.navbar-menu li a.active::after {
+    width: 70%;
+    box-shadow: 0 0 10px rgba(0, 255, 255, 0.7);
+}
+
+.navbar-menu li a.active {
+    color: #00ffff;
+    background: rgba(0, 255, 255, 0.1);
+    border: 1px solid rgba(0, 255, 255, 0.4);
+    text-shadow: 0 0 10px rgba(0, 255, 255, 0.7);
+}
+
+/* ==============================
+   BOTONES DE ACCIÓN - FUTURISTAS
+   ============================== */
+.navbar-actions {
+    display: flex;
+    gap: 1.2rem;
+    align-items: center;
+}
+
+.btn {
+    padding: 0.8rem 2rem;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 700;
+    transition: all 0.3s ease;
+    font-size: 0.95rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s ease;
+}
+
+.btn:hover::before {
+    left: 100%;
+}
+
+.btn-login {
+    background: transparent;
+    color: #00ffff;
+    border: 2px solid rgba(0, 255, 255, 0.5);
+    text-shadow: 0 0 10px rgba(0, 255, 255, 0.5);
+}
+
+.btn-login:hover {
+    border-color: #ff00ff;
+    color: #ff00ff;
+    box-shadow: 0 0 25px rgba(255, 0, 255, 0.4);
+    text-shadow: 0 0 15px rgba(255, 0, 255, 0.7);
+}
+
+.btn-signup {
+    background: linear-gradient(135deg, #ff00ff 0%, #00ffff 100%);
+    color: #0a0a0f;
+    font-weight: 800;
+    box-shadow: 0 5px 20px rgba(255, 0, 255, 0.3);
+}
+
+.btn-signup:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 30px rgba(0, 255, 255, 0.5);
+}
+
+/* ==============================
+   BOTÓN HAMBURGUESA - FUTURISTA
+   ============================== */
+.navbar-toggle {
+    display: none;
+    flex-direction: column;
+    justify-content: space-around;
+    width: 35px;
+    height: 30px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    z-index: 1001;
+}
+
+.navbar-toggle span {
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(90deg, #00ffff, #ff00ff);
+    border-radius: 10px;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 10px rgba(0, 255, 255, 0.5);
+}
+
+.navbar-toggle.active span:nth-child(1) {
+    transform: rotate(45deg) translate(7px, 7px);
+    background: #ff00ff;
+}
+
+.navbar-toggle.active span:nth-child(2) {
+    opacity: 0;
+}
+
+.navbar-toggle.active span:nth-child(3) {
+    transform: rotate(-45deg) translate(7px, -7px);
+    background: #00ffff;
+}
+
+/* ==============================
+   SECCIONES DE CONTENIDO - FUTURISTAS
+   ============================== */
+.section {
+    min-height: 100vh;
+    padding: 6rem 2rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: radial-gradient(circle at 20% 80%, rgba(255, 0, 255, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(0, 255, 255, 0.05) 0%, transparent 50%);
+    pointer-events: none;
+}
+
+.section-content {
+    max-width: 1400px;
+    width: 100%;
+    position: relative;
+    z-index: 1;
+}
+
+.section h2 {
+    text-align: center;
+    font-size: 3rem;
+    margin-bottom: 4rem;
+    color: #00ffff;
+    text-shadow: 0 0 20px rgba(0, 255, 255, 0.5);
+    position: relative;
+    display: block;
+    width: 100%;
+    left: auto;
+    transform: none;
+}
+
+.section h2::after {
+    content: '';
+    position: absolute;
+    bottom: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100px;
+    height: 3px;
+    background: linear-gradient(90deg, #ff00ff, #00ffff);
+    border-radius: 3px;
+    box-shadow: 0 0 15px rgba(255, 0, 255, 0.5);
+}
+
+/* CORRECCIÓN PARA CONTACTO - TÍTULO CENTRADO */
+#contacto .section-content {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+#contacto h2 {
+    text-align: center !important;
+    margin: 0 auto 4rem auto !important;
+    left: auto !important;
+    transform: none !important;
+    display: block !important;
+    width: 100% !important;
+}
+
+.section-hero {
+    background: linear-gradient(135deg, #0a0a1a 0%, #151530 100%);
+    text-align: center;
+}
+
+.section-hero h1 {
+    color: #ffffff;
+    font-size: 4rem;
+    margin-bottom: 1.5rem;
+    text-shadow: 0 0 30px rgba(0, 255, 255, 0.7);
+    background: linear-gradient(90deg, #00ffff, #ff00ff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.section-hero p {
+    color: rgba(224, 224, 255, 0.9);
+    font-size: 1.5rem;
+    margin-bottom: 3rem;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+    letter-spacing: 1px;
+}
+
+.btn-cta {
+    background: linear-gradient(135deg, #ff00ff 0%, #00ffff 100%);
+    color: #0a0a0f;
+    padding: 1.2rem 3rem;
+    font-size: 1.2rem;
+    font-weight: 800;
+    border: none;
+    box-shadow: 0 10px 30px rgba(255, 0, 255, 0.4);
+}
+
+.btn-cta:hover {
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 15px 40px rgba(0, 255, 255, 0.6);
+}
+
+/* Animaciones de entrada futuristas */
+.fade-in {
+    animation: fadeInUp 1s ease, glowPulse 3s ease-in-out infinite alternate;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(40px) scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes glowPulse {
+    0% {
+        text-shadow: 0 0 10px rgba(0, 255, 255, 0.5);
+    }
+    100% {
+        text-shadow: 0 0 25px rgba(255, 0, 255, 0.7);
+    }
+}
+
+/* Servicios futuristas */
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2.5rem;
+}
+
+.service-card {
+    background: rgba(20, 20, 40, 0.7);
+    padding: 2.5rem 2rem;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    text-align: center;
+    transition: all 0.4s ease;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(0, 255, 255, 0.1);
+    position: relative;
+    overflow: hidden;
+}
+
+.service-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #ff00ff, #00ffff);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.service-card:hover {
+    transform: translateY(-15px) scale(1.03);
+    box-shadow: 0 20px 40px rgba(0, 255, 255, 0.2);
+    border-color: rgba(0, 255, 255, 0.3);
+}
+
+.service-card:hover::before {
+    opacity: 1;
+}
+
+.service-icon {
+    font-size: 3.5rem;
+    margin-bottom: 1.5rem;
+    display: inline-block;
+    transform: scale(1);
+    transition: transform 0.3s ease;
+    filter: drop-shadow(0 0 10px rgba(0, 255, 255, 0.5));
+}
+
+.service-card:hover .service-icon {
+    transform: scale(1.2) rotate(10deg);
+}
+
+.service-card h3 {
+    color: #00ffff;
+    margin-bottom: 1rem;
+    font-size: 1.5rem;
+    text-shadow: 0 0 10px rgba(0, 255, 255, 0.3);
+}
+
+.service-card p {
+    color: #b0b0ff;
+    line-height: 1.7;
+}
+
+/* Portfolio futurista */
+.section-dark {
+    background: linear-gradient(135deg, #0a0a15 0%, #1a1a35 100%);
+}
+
+.section-dark h2 {
+    color: #ff00ff;
+    text-shadow: 0 0 20px rgba(255, 0, 255, 0.5);
+}
+
+.portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 2.5rem;
+}
+
+.portfolio-item {
+    position: relative;
+    overflow: hidden;
+    border-radius: 20px;
+    cursor: pointer;
+    border: 1px solid rgba(0, 255, 255, 0.1);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    background: rgba(15, 15, 30, 0.8);
+}
+
+.portfolio-item img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    transition: all 0.5s ease;
+    filter: grayscale(30%) contrast(110%);
+}
+
+.portfolio-item:hover img {
+    transform: scale(1.1);
+    filter: grayscale(0%) contrast(120%) brightness(120%);
+}
+
+.portfolio-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(to top, rgba(10, 10, 25, 0.95), transparent);
+    color: white;
+    padding: 2.5rem;
+    transform: translateY(100%);
+    transition: transform 0.4s ease;
+    border-top: 2px solid rgba(0, 255, 255, 0.3);
+}
+
+.portfolio-item:hover .portfolio-overlay {
+    transform: translateY(0);
+}
+
+.portfolio-overlay h3 {
+    margin-bottom: 0.5rem;
+    color: #00ffff;
+    text-shadow: 0 0 10px rgba(0, 255, 255, 0.5);
+}
+
+.portfolio-overlay p {
+    color: #b0b0ff;
+}
+
+/* Testimonios futuristas */
+.testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 2.5rem;
+}
+
+.testimonial {
+    background: rgba(20, 20, 40, 0.8);
+    padding: 2.5rem;
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 0, 255, 0.1);
+    position: relative;
+}
+
+.testimonial::before {
+    content: '"';
+    position: absolute;
+    top: -20px;
+    left: 20px;
+    font-size: 8rem;
+    color: rgba(0, 255, 255, 0.1);
+    font-family: serif;
+}
+
+.testimonial-text {
+    font-style: italic;
+    color: #d0d0ff;
+    margin-bottom: 1.5rem;
+    line-height: 1.8;
+    font-size: 1.1rem;
+    position: relative;
+    z-index: 1;
+}
+
+.testimonial-author strong {
+    color: #ff00ff;
+    display: block;
+    margin-bottom: 0.3rem;
+    text-shadow: 0 0 10px rgba(255, 0, 255, 0.3);
+}
+
+.testimonial-author span {
+    color: #00ffff;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+}
+
+/* Contacto futurista */
+.section-contact {
+    background: linear-gradient(135deg, #151530 0%, #0a0a1a 100%);
+    color: #e0e0ff;
+    text-align: center;
+    border-top: 1px solid rgba(0, 255, 255, 0.2);
+}
+
+.section-contact h2 {
+    color: #ffffff;
+    background: linear-gradient(90deg, #ff00ff, #00ffff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-align: center;
+    display: block;
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    left: auto !important;
+    transform: none !important;
+}
+
+.contact-info {
+    display: flex;
+    justify-content: center;
+    gap: 4rem;
+    margin-top: 3rem;
+    flex-wrap: wrap;
+}
+
+.contact-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    padding: 2rem;
+    background: rgba(30, 30, 50, 0.3);
+    border-radius: 15px;
+    min-width: 220px;
+    border: 1px solid rgba(0, 255, 255, 0.1);
+    transition: all 0.3s ease;
+}
+
+.contact-item:hover {
+    transform: translateY(-10px);
+    border-color: rgba(255, 0, 255, 0.3);
+    box-shadow: 0 10px 25px rgba(255, 0, 255, 0.2);
+}
+
+.contact-icon {
+    font-size: 2.5rem;
+    filter: drop-shadow(0 0 10px rgba(0, 255, 255, 0.5));
+}
+
+.contact-item span {
+    color: #b0b0ff;
+    font-size: 1.1rem;
+}
+
+/* Footer futurista */
+.footer {
+    background: #0a0a15;
+    color: #b0b0ff;
+    text-align: center;
+    padding: 2.5rem;
+    border-top: 1px solid rgba(0, 255, 255, 0.1);
+    position: relative;
+}
+
+.footer::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100px;
+    height: 3px;
+    background: linear-gradient(90deg, #ff00ff, #00ffff);
+    border-radius: 3px;
+    box-shadow: 0 0 15px rgba(255, 0, 255, 0.5);
+}
+
+.footer p {
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+}
+
+/* ==============================
+   RESPONSIVE - MOBILE CORREGIDO
+   ============================== */
+@media (max-width: 768px) {
+    .navbar-container {
+        padding: 0 1.5rem;
+    }
+    
+    /* Mostrar botón hamburguesa */
+    .navbar-toggle {
+        display: flex;
+        order: 3; /* Lo coloca a la derecha */
+    }
+    
+    /* Ocultar menú y acciones por defecto en móviles - IMPORTANTE */
+    .navbar-menu {
+        position: fixed !important;
+        top: 80px !important;
+        left: -100% !important;
+        width: 100% !important;
+        height: auto !important;
+        min-height: calc(100vh - 140px) !important;
+        background: rgba(10, 10, 20, 0.98) !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        padding: 2.5rem 0 !important;
+        transition: left 0.4s ease !important;
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.5) !important;
+        backdrop-filter: blur(15px) !important;
+        border-top: 1px solid rgba(0, 255, 255, 0.2) !important;
+        z-index: 1000 !important;
+        display: flex !important;
+        visibility: hidden !important;
+        opacity: 0 !important;
+    }
+    
+    .navbar-actions {
+        position: fixed !important;
+        bottom: 0 !important;
+        left: -100% !important;
+        width: 100% !important;
+        background: rgba(10, 10, 20, 0.98) !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        padding: 2rem !important;
+        transition: left 0.4s ease !important;
+        box-shadow: 0 -5px 20px rgba(0, 0, 0, 0.3) !important;
+        border-top: 1px solid rgba(0, 255, 255, 0.2) !important;
+        z-index: 1000 !important;
+        display: flex !important;
+        visibility: hidden !important;
+        opacity: 0 !important;
+    }
+    
+    /* Mostrar menú cuando está activo */
+    .navbar-menu.active {
+        left: 0 !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+    }
+    
+    .navbar-actions.active {
+        left: 0 !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+    }
+    
+    /* Menú items verticales */
+    .navbar-menu {
+        gap: 0.5rem !important;
+    }
+    
+    .navbar-menu li {
+        width: 100% !important;
+        text-align: center !important;
+        margin: 0.3rem 0 !important;
+    }
+    
+    .navbar-menu li a {
+        width: 90% !important;
+        margin: 0 auto !important;
+        padding: 1.2rem !important;
+        justify-content: center !important;
+        font-size: 1.1rem !important;
+        background: rgba(30, 30, 50, 0.5) !important;
+    }
+    
+    .navbar-menu li a::after {
+        display: none !important;
+    }
+    
+    /* Botones en columna */
+    .navbar-actions {
+        gap: 1rem !important;
+        width: 100% !important;
+        padding: 2rem !important;
+    }
+    
+    .navbar-actions .btn {
+        width: 90% !important;
+        max-width: 300px !important;
+        margin: 0 auto !important;
+    }
+    
+    /* Ajustar tamaños de fuente */
+    .section-hero h1 {
+        font-size: 2.8rem;
+    }
+    
+    .section h2 {
+        font-size: 2.3rem;
+    }
+    
+    .contact-info {
+        flex-direction: column;
+        gap: 2rem;
+    }
+    
+    .contact-item {
+        width: 90%;
+        margin: 0 auto;
+    }
+    
+    /* Asegurar que el contenido esté encima del menú móvil */
+    main {
+        position: relative;
+        z-index: 1;
+    }
+}
+
+/* Efectos de partículas para fondo futurista */
+.section-hero::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: 
+        radial-gradient(circle at 20% 30%, rgba(0, 255, 255, 0.05) 1px, transparent 1px),
+        radial-gradient(circle at 80% 70%, rgba(255, 0, 255, 0.05) 1px, transparent 1px);
+    background-size: 50px 50px;
+    animation: float 20s linear infinite;
+    pointer-events: none;
+}
+
+@keyframes float {
+    0% {
+        background-position: 0 0, 0 0;
+    }
+    100% {
+        background-position: 50px 50px, -50px -50px;
+    }
+}
